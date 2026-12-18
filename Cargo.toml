@@ -1,0 +1,25 @@
+[workspace]
+
+[package]
+name = "soulshale-auth"
+description = "Password login (/register, /login) for offline-mode Soulshale servers."
+version = "1.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# SDK of the server version the plugin is built for; it runs on that and every later 1.x API.
+soulshale-plugin = { git = "https://github.com/hthoene/soulshale", tag = "v0.1.0-beta.33+mc26.4" }
+argon2 = "0.5"
+password-hash = { version = "0.5", features = ["getrandom"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+# The server refuses plugins built with panic = "abort".
+panic = "unwind"

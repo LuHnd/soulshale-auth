@@ -1,0 +1,9 @@
+id = "soulshale-auth"
+name = "Auth"
+version = "1.1.0"
+api = "1.0"
+library = "soulshale_auth"
+threading = "concurrent"
+sleep-safe = true
+uses = ["files"]
+description = "Password login (/register, /login) for offline-mode servers."

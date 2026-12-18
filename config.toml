@@ -1,0 +1,11 @@
+# soulshale-auth. Changes apply on restart.
+
+# Seconds to log in before a kick.
+login-timeout = 60
+# Wrong passwords before a kick.
+max-attempts = 3
+# How long a rejoin from the same IP skips the password, in minutes. 0 turns it off.
+session-minutes = 10
+min-password-length = 4
+# en or ru
+language = "en"
